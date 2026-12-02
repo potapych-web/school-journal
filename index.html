@@ -400,7 +400,7 @@ function editTeacherModal(id){
  +'<div class="checks" id="sChecks">'+DB.subjects.map(s=>'<label><input type="checkbox" value="'+esc(s)+'" '+(t.subjects.includes(s)?'checked':'')+' onchange="subLimit(this)"><span class="chip">'+esc(s)+'</span></label>').join('')+'</div>'
  +'<p class="hint" style="margin-top:10px">Классы преподавания (не более 15):</p>'
  +'<div class="checks" id="cChecks">'+DB.classes.map(c=>'<label><input type="checkbox" value="'+esc(c)+'" '+(t.classes.includes(c)?'checked':'')+' onchange="tcLimit(this)"><span class="chip">'+esc(c)+'</span></label>').join('')+'</div>'
- +'<div class="row"><button class="btn prime" onclick="saveTeacher(\''+id+'\')">Сохранить</button><button class="btn" onclick="closeModal()">Отмена</button></div>');
+ +'<div class="row"><button class="btn prime" onclick="saveTeacher('+(id===null?'null':'\''+id+'\'')+')">Сохранить</button><button class="btn" onclick="closeModal()">Отмена</button></div>');
 }
 function subLimit(cb){
  const n=document.querySelectorAll('#sChecks input[type=checkbox]:checked').length;
